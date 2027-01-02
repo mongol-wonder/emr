@@ -3,855 +3,938 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>查房病历助手 · 多床位版</title>
+  <title>临床病历助手 v2.1</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <style>
     :root {
-      --bg: #f5f6f8;
+      --bg: #f6f7f9;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
       --primary: #111827;
       --accent: #2563eb;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warn-bg: #fefce8;
-      --warn-border: #fde047;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --radius: 10px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0 0 48px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      font-size: 15px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--card);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-    }
-    .header-top {
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px 8px;
     }
-    .header-top h1 { margin: 0; font-size: 17px; font-weight: 600; }
-    .nav-tabs {
-      display: flex;
-      padding: 0 12px;
-      gap: 4px;
-    }
-    .nav-tab {
-      flex: 1;
-      text-align: center;
-      padding: 9px 4px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      border: none;
-      background: none;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-    .nav-tab.active {
-      color: var(--text);
-      border-bottom-color: var(--primary);
+    header h1 {
+      margin: 0;
+      font-size: 16px;
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .badge {
-      display: inline-block;
-      background: var(--danger);
-      color: #fff;
-      font-size: 11px;
-      padding: 0 6px;
-      border-radius: 10px;
-      margin-left: 4px;
-      vertical-align: 1px;
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
     }
-
-    main { max-width: 640px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 0 0 10px 0;
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .space-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
-    .hidden { display: none !important; }
-
-    input[type="text"], input[type="password"], textarea, select {
+    input[type="text"], input[type="password"], input[type="date"], select, textarea {
       width: 100%;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 9px 11px;
+      border-radius: 8px;
       font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: var(--text);
     }
-    textarea { resize: vertical; min-height: 84px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-
-    .btn {
+    textarea { resize: vertical; min-height: 96px; }
+    button {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
     }
-    .btn-primary {
-      width: 100%;
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.accent {
       background: var(--accent);
       color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
+      border-color: var(--accent);
     }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-dark { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
-    .btn-danger-outline { color: var(--danger); border-color: #fecaca; background: #fff; }
-    .btn-sm { padding: 4px 9px; font-size: 12px; }
+    button.danger {
+      color: var(--danger-text);
+      border-color: #fecaca;
+      background: var(--danger-bg);
+    }
+    button.sm { padding: 5px 10px; font-size: 12px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .bed-card {
-      background: var(--card);
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .badge.blue { background: #eff6ff; color: #1d4ed8; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+    .bed-item {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fff;
+    }
+    .tpl-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .bed-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    .tpl-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 8px;
-      margin-bottom: 6px;
+      margin-top: 10px;
     }
-    .bed-title { font-size: 16px; font-weight: 600; }
-    .bed-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .bed-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .bed-actions .btn { flex: 1; text-align: center; }
-
-    .workspace-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .privacy-tag {
-      font-size: 11px;
-      color: var(--success);
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .upload-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-    .mask-control { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .mask-control input[type="range"] { flex: 1; }
-    .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .preview-item {
+    .preview-box {
       position: relative;
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
       background: #000;
-      aspect-ratio: 9 / 14;
     }
-    .preview-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .preview-del {
+    .preview-box img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-box .del-img {
       position: absolute;
       top: 4px;
       right: 4px;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.7);
       color: #fff;
       border: none;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .tpl-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .tpl-tab {
-      padding: 5px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tpl-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .draft-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fff;
-    }
-    .draft-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-    .status-pill {
-      font-size: 11px;
-      padding: 2px 7px;
       border-radius: 4px;
-      font-weight: 500;
+      padding: 2px 6px;
+      font-size: 11px;
     }
-    .status-pending { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-    .status-done { background: #f3f4f6; color: var(--muted); }
-    .verify-box {
+    .checklist-box {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 12px;
-      margin-bottom: 8px;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
       white-space: pre-wrap;
+      margin-bottom: 12px;
     }
-    .draft-textarea {
-      min-height: 120px;
-      font-size: 14px;
-      line-height: 1.6;
+    .error-box {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
       background: #f9fafb;
-      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
     }
-    .draft-actions { display: flex; gap: 8px; }
-    .draft-actions .btn { flex: 1; text-align: center; }
+    .switch-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
 
-    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; }
-    .status-msg { font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px; }
-    .status-msg.error { color: var(--danger); }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    .history-item {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .history-text {
+      font-size: 13px;
+      white-space: pre-wrap;
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
-    <h1>查房病历助手</h1>
-    <button class="btn btn-sm" id="btnShowSettings">接口设置</button>
+  <div class="row">
+    <button id="btnBack" class="sm hidden" onclick="goHome()">← 返回床位</button>
+    <h1 id="headerTitle">床位管理</h1>
   </div>
-  <div class="nav-tabs">
-    <button class="nav-tab active" data-view="beds">床位管理</button>
-    <button class="nav-tab" data-view="pending">待录入清单<span class="badge hidden" id="pendingBadge">0</span></button>
-  </div>
+  <button class="sm" onclick="openSettings()">接口设置</button>
 </header>
 
-<main>
-  <!-- 接口设置面板（默认在未配置时展开） -->
-  <section class="card hidden" id="settingsPanel">
-    <div class="section-title">
-      <span>API 接口配置（仅保存在本机浏览器）</span>
-      <button class="btn btn-sm" id="btnCloseSettings">收起</button>
+<div class="container">
+  <!-- 视图 1：床位列表 -->
+  <div id="homeView">
+    <div class="card">
+      <div class="section-title">新建床位卡片（仅填代号，勿填真实姓名）</div>
+      <div class="field">
+        <input id="newBedName" type="text" placeholder="如：12床-胃癌术后 / 08床-肠梗阻" />
+      </div>
+      <div class="field">
+        <label class="muted">手术日期（选填，用于自动推演“术后第 X 天”）</label>
+        <input id="newBedOpDate" type="date" />
+      </div>
+      <button class="primary" style="width:100%" onclick="addBed()">+ 添加床位卡片</button>
     </div>
+
+    <div id="bedList"></div>
+  </div>
+
+  <!-- 视图 2：写病历工作区 -->
+  <div id="workView" class="hidden">
+    <div class="card">
+      <div class="space-between">
+        <div>
+          <strong id="curBedTitle" style="font-size:15px;"></strong>
+          <span id="curBedPod" class="badge blue hidden"></span>
+        </div>
+        <div class="row">
+          <button class="sm" onclick="editCurrentBedName()">改床号</button>
+          <button class="sm" onclick="editCurrentOpDate()">修改手术日</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:4px;">所有图片仅在本机浏览器完成顶部打码，草稿仅存本机。</div>
+    </div>
+
+    <!-- 1. 上传与打码 -->
+    <div class="card">
+      <div class="space-between" style="margin-bottom:8px;">
+        <div class="section-title" style="margin:0;">1. 上传病历/化验截图（自动顶部打码）</div>
+        <button class="sm" onclick="clearImages()">清空图片</button>
+      </div>
+      <input id="imgInput" type="file" accept="image/*" multiple onchange="handleImages(this.files)" />
+      <div class="row" style="margin-top:10px;">
+        <span class="muted">顶部打码比例：<strong id="maskPctLabel">14%</strong></span>
+        <input id="maskSlider" type="range" min="0" max="40" value="14" style="flex:1;" oninput="updateMaskPct(this.value)" />
+      </div>
+      <div id="previewGrid" class="preview-grid"></div>
+    </div>
+
+    <!-- 2. 模板选择 -->
+    <div class="card">
+      <div class="space-between" style="margin-bottom:8px;">
+        <div class="section-title" style="margin:0;">2. 选择病程模板</div>
+        <button class="sm" onclick="toggleTplEditor()">编辑模板</button>
+      </div>
+      <div id="tplGroup" class="tpl-group"></div>
+      <div id="tplEditorBox" class="hidden" style="margin-top:10px;">
+        <textarea id="tplEditorText" style="min-height:110px;"></textarea>
+        <div class="row" style="margin-top:8px;">
+          <button class="primary sm" onclick="saveTplEdit()">保存模板修改</button>
+          <button class="sm" onclick="toggleTplEditor()">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 查房所见与增强开关 -->
+    <div class="card">
+      <div class="section-title">3. 查房所见 / 语音口述（支持极简阳性体征）</div>
+      <textarea id="oralInput" placeholder="点击输入法语音键口述，如：已排气，腹软，切口少量淡血性渗液，拟予补钾、输注人血白蛋白...（切勿念出患者姓名）"></textarea>
+
+      <label class="switch-row">
+        <input id="chkCarryPrev" type="checkbox" checked />
+        <span><strong>附带上一条病程</strong>（自动对比趋势、防与昨日逻辑冲突）</span>
+      </label>
+
+      <label class="switch-row">
+        <input id="chkBriefExpand" type="checkbox" />
+        <span><strong>智能底稿生成器（极简扩写）</strong>（仅填1~2个阳性体征时，自动补全常规阴性项与外科诊疗计划，缺失数字留[待补]）</span>
+      </label>
+
+      <label class="switch-row">
+        <input id="chkSearchGuide" type="checkbox" />
+        <span><strong>联网检索诊疗指南/专家共识</strong>（适合首程、上级查房、术前/疑难讨论；将先在核对区列出指南出处供复核）</span>
+      </label>
+
+      <button id="btnGenerate" class="accent" style="width:100%;margin-top:12px;padding:12px;" onclick="generateRecord()">生成病历并存入该床位</button>
+      <div id="genError" class="error-box hidden"></div>
+    </div>
+
+    <!-- 4. 生成结果 -->
+    <div id="resultCard" class="card hidden">
+      <div class="section-title">质控雷达 · 医保指征 · 指南出处核对项（仅医生过目，勿直接复制）</div>
+      <div id="checklistOutput" class="checklist-box"></div>
+
+      <div class="space-between" style="margin-bottom:8px;">
+        <div class="section-title" style="margin:0;">病历正文（可直接编辑或复制输入电脑）</div>
+        <button class="primary sm" onclick="copyRecord()">一键复制正文</button>
+      </div>
+      <textarea id="recordOutput" style="min-height:200px;"></textarea>
+    </div>
+
+    <!-- 5. 历史草稿 -->
+    <div class="card">
+      <div class="space-between">
+        <div class="section-title" style="margin:0;">本床位历史草稿（最近 10 条）</div>
+        <button class="sm danger" onclick="clearBedDrafts()">清空草稿</button>
+      </div>
+      <div id="draftHistory"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 接口设置弹窗 -->
+<div id="settingsModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="space-between" style="margin-bottom:14px;">
+      <strong style="font-size:16px;">接口设置</strong>
+      <button class="sm" onclick="closeSettings()">关闭</button>
+    </div>
+
     <div class="field">
       <label>连接模式</label>
-      <select id="authMode">
-        <option value="relay">中转接口模式（阿里云 FC / Cloudflare Workers）</option>
+      <select id="cfgMode" onchange="toggleModeFields()">
         <option value="direct">直连测试模式（阿里云百炼 / 火山方舟等兼容接口）</option>
+        <option value="relay">中转接口模式（阿里云 FC / Cloudflare Workers）</option>
       </select>
     </div>
-    <div class="field">
-      <label id="urlLabel">接口地址 (URL)</label>
-      <input type="text" id="workerUrl" placeholder="https://xxx.fcapp.run 或百炼接口地址" />
-      <div class="hint" id="urlHint"></div>
+
+    <div id="directFields">
+      <div class="field">
+        <label>大模型官方接口地址 (URL)</label>
+        <input id="cfgDirectUrl" type="text" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" />
+      </div>
+      <div class="field">
+        <label>官方 API Key（以 sk- 开头）</label>
+        <input id="cfgApiKey" type="password" placeholder="sk-xxxx" />
+      </div>
     </div>
-    <div class="field">
-      <label id="tokenLabel">访问密码 / API Key</label>
-      <input type="password" id="accessToken" placeholder="中转模式填 ACCESS_TOKEN，直连模式填 sk-xxxx" />
+
+    <div id="relayFields" class="hidden">
+      <div class="field">
+        <label>中转接口地址 (URL)</label>
+        <input id="cfgRelayUrl" type="text" placeholder="https://xxxx.fcapp.run" />
+      </div>
+      <div class="field">
+        <label>自定义访问密码 (ACCESS_TOKEN)</label>
+        <input id="cfgAccessToken" type="password" placeholder="填入中转访问密码" />
+      </div>
     </div>
+
     <div class="field">
       <label>模型名称 (Model)</label>
-      <input type="text" id="modelName" placeholder="如 qwen-vl-max / qwen-vl-plus / gemini-2.5-flash" />
+      <input id="cfgModel" type="text" placeholder="qwen-vl-max" />
     </div>
-    <button class="btn btn-dark" id="btnSaveSettings" style="width:100%;">保存配置</button>
-  </section>
 
-  <!-- 视图 1：多床位管理列表 -->
-  <div id="viewBeds">
-    <section class="card" style="margin-bottom:12px;">
-      <div class="section-title">新增管床病人（勿填真实姓名与住院号）</div>
-      <div class="field">
-        <input type="text" id="newBedLabel" placeholder="床位代号，如：12床-胃癌术后" />
-      </div>
-      <div class="field">
-        <input type="text" id="newBedSummary" placeholder="可选脱敏背景（如：12.28行远端胃切除），写病历时自动带入" />
-      </div>
-      <button class="btn btn-dark" id="btnAddBed" style="width:100%;">+ 添加床位卡片</button>
-    </section>
-
-    <div id="bedListContainer"></div>
+    <button class="primary" style="width:100%;padding:10px;" onclick="saveSettings()">保存配置</button>
   </div>
-
-  <!-- 视图 2：单床位工作区 -->
-  <div id="viewWorkspace" class="hidden">
-    <section class="card">
-      <div class="workspace-bar">
-        <div>
-          <button class="btn btn-sm" id="btnBackToBeds">← 返回床位</button>
-          <strong id="wsBedLabel" style="margin-left:8px; font-size:16px;"></strong>
-        </div>
-        <span class="privacy-tag">床号仅本地可见</span>
-      </div>
-
-      <div class="field">
-        <label>脱敏背景摘要（可随时修改，生成时作为上下文发给 AI）</label>
-        <input type="text" id="wsBedSummary" placeholder="如：12.28行腹腔镜远端胃切除，留置腹腔引流管1根" />
-      </div>
-
-      <div class="section-title" style="margin-top:14px;">
-        <span>1. 上传病历截图（本地自动打码，不留存原图）</span>
-        <button class="btn btn-sm" id="btnClearImgs">清空</button>
-      </div>
-      <div class="upload-row">
-        <label class="btn btn-dark">
-          选择截图（可多选）
-          <input type="file" id="imgInput" accept="image/*" multiple class="hidden" />
-        </label>
-        <span id="imgCount" style="font-size:13px; color:var(--muted);">未选择</span>
-      </div>
-      <div class="mask-control">
-        <span>顶部打码：</span>
-        <input type="range" id="maskRange" min="0" max="30" value="12" />
-        <span id="maskVal">12%</span>
-      </div>
-      <div class="preview-grid" id="previewGrid"></div>
-
-      <div class="section-title" style="margin-top:16px;">
-        <span>2. 选择病程模板</span>
-        <button class="btn btn-sm" id="btnToggleTplEdit">编辑模板</button>
-      </div>
-      <div class="tpl-tabs" id="tplTabs"></div>
-      <div id="tplEditArea" class="hidden" style="margin-bottom:10px;">
-        <textarea id="tplContent" style="min-height:100px; font-size:13px;"></textarea>
-        <button class="btn btn-sm" id="btnSaveTpl" style="margin-top:6px; width:100%;">保存模板修改</button>
-      </div>
-
-      <div class="section-title" style="margin-top:14px;">3. 查房所见 / 语音口述（勿念患者姓名）</div>
-      <textarea id="doctorNotes" placeholder="例：术后第3天，已排气未排便，腹软无压痛，腹腔引流淡血性30ml，今日拔胃管、改流质。"></textarea>
-
-      <button class="btn-primary" id="btnGenerate" style="margin-top:12px;">生成病历并存入该床位</button>
-      <div class="status-msg" id="statusMsg"></div>
-    </section>
-
-    <section class="card" style="margin-top:12px;">
-      <div class="section-title">本床位已保存草稿（点击正文可直接修改）</div>
-      <div id="wsDraftList"></div>
-    </section>
-  </div>
-
-  <!-- 视图 3：统一待录入清单 -->
-  <div id="viewPending" class="hidden">
-    <div id="pendingListContainer"></div>
-  </div>
-</main>
+</div>
 
 <script>
-  const $ = (id) => document.getElementById(id);
-
-  const DEFAULT_TEMPLATES = {
-    "日常查房": "格式要求：纯文本，不要标题和序号。依次包含：1. 一般情况及主诉；2. 查体所见（未提及项不编造，标注[待补]）；3. 辅助检查与化验结果（重点列出截图中的异常值及关键阴性结果）；4. 诊疗评估及今日医嘱调整计划。",
-    "术后病程": "格式要求：纯文本，连贯书写：今日为术后第[X]天。一般情况、排气排便及饮食；切口及引流管性状与引流量；复查血常规/生化关键指标变化（仅提取截图）；今日治疗调整（拔管、补液、营养或抗感染）。",
-    "输血记录": "格式要求：纯文本，严格包含（未提供项写[待补]）：输血指征（输血前Hb及临床表现）、血型、输注血液制品名称及剂量、输注过程及有无不良反应、输血后复查计划。",
-    "首次病程": "格式要求：纯文本，分段包含：病例特点、拟诊讨论（诊断及依据、鉴别诊断）、诊疗计划。严禁编造未提供的检查数值。"
+  // =========================================================================
+  // 【管理员预设区】你只需要在这里改一次，提交到 GitHub 后所有新同事自动生效
+  // 注意：切勿把 sk- 开头的官方 API Key 写在这里！只可填写公开的 FC 中转地址。
+  // =========================================================================
+  const ADMIN_DEFAULTS = {
+    mode: "direct", // 搭好阿里云 FC 中转后，可改为 "relay"
+    directUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    relayUrl: "",   // 搭好阿里云 FC 后，把 https://xxxx.fcapp.run 填在这里
+    model: "qwen-vl-max"
   };
 
-  let patients = JSON.parse(localStorage.getItem("emr_patients") || "[]");
-  let drafts = JSON.parse(localStorage.getItem("emr_drafts") || "[]");
-  let templates = JSON.parse(localStorage.getItem("emr_templates") || "null") || { ...DEFAULT_TEMPLATES };
-
-  let currentView = "beds";
-  let currentPatientId = null;
-  let activeTpl = Object.keys(templates)[0];
-  let rawFiles = [];
-  let processedImages = [];
-
-  function saveState() {
-    localStorage.setItem("emr_patients", JSON.stringify(patients));
-    localStorage.setItem("emr_drafts", JSON.stringify(drafts));
-    updatePendingBadge();
-  }
-
-  function escapeHtml(str) {
-    return (str || "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
-
-  function cleanPlainText(str) {
-    return (str || "")
-      .replace(/\*\*(.*?)\*\*/g, "$1")
-      .replace(/__(.*?)__/g, "$1")
-      .replace(/^#+\s*/gm, "")
-      .replace(/^\s*[-*]\s+/gm, "")
-      .trim();
-  }
-
-  function formatTime(ts) {
-    const d = new Date(ts);
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  }
-
-  // 接口模式文案联动
-  function updateModeHints() {
-    const mode = $("authMode").value;
-    if (mode === "direct") {
-      $("urlLabel").textContent = "大模型官方接口地址 (URL)";
-      $("tokenLabel").textContent = "官方 API Key (sk-xxxx)";
-      $("urlHint").textContent = "百炼常用地址：https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
-    } else {
-      $("urlLabel").textContent = "中转接口地址 (FC / Workers URL)";
-      $("tokenLabel").textContent = "自定义访问密码 (X-Access-Token)";
-      $("urlHint").textContent = "填入阿里云 FC 公网地址或 Cloudflare Workers 自定义域名";
-    }
-  }
-
-  $("authMode").value = localStorage.getItem("emr_auth_mode") || "relay";
-  $("workerUrl").value = localStorage.getItem("emr_worker_url") || "";
-  $("accessToken").value = localStorage.getItem("emr_access_token") || "";
-  $("modelName").value = localStorage.getItem("emr_model_name") || "qwen-vl-max";
-  updateModeHints();
-  $("authMode").onchange = updateModeHints;
-
-  const savedMask = localStorage.getItem("emr_mask_percent") || "12";
-  $("maskRange").value = savedMask;
-  $("maskVal").textContent = savedMask + "%";
-
-  $("btnShowSettings").onclick = () => $("settingsPanel").classList.toggle("hidden");
-  $("btnCloseSettings").onclick = () => $("settingsPanel").classList.add("hidden");
-  $("btnSaveSettings").onclick = () => {
-    localStorage.setItem("emr_auth_mode", $("authMode").value);
-    localStorage.setItem("emr_worker_url", $("workerUrl").value.trim());
-    localStorage.setItem("emr_access_token", $("accessToken").value.trim());
-    localStorage.setItem("emr_model_name", $("modelName").value.trim());
-    $("settingsPanel").classList.add("hidden");
-    alert("接口配置已保存在本机");
+  // ====== 永久固定的本地存储 Key（以后升级版本永不更改，确保数据不丢失） ======
+  const KEYS = {
+    CFG: "emr_v2_cfg",
+    BEDS: "emr_v2_beds",
+    TPLS: "emr_v2_tpls"
   };
 
-  document.querySelectorAll(".nav-tab").forEach((tab) => {
-    tab.onclick = () => switchView(tab.dataset.view);
-  });
-
-  function switchView(view) {
-    currentView = view;
-    document.querySelectorAll(".nav-tab").forEach((t) => {
-      t.classList.toggle("active", t.dataset.view === view);
-    });
-    $("viewBeds").classList.toggle("hidden", view !== "beds");
-    $("viewWorkspace").classList.toggle("hidden", view !== "workspace");
-    $("viewPending").classList.toggle("hidden", view !== "pending");
-
-    if (view === "beds") renderBeds();
-    if (view === "pending") renderPendingList();
-    if (view === "workspace") renderWorkspace();
-  }
-
-  function updatePendingBadge() {
-    const count = drafts.filter((d) => d.status === "pending").length;
-    const badge = $("pendingBadge");
-    badge.textContent = count;
-    badge.classList.toggle("hidden", count === 0);
-  }
-
-  $("btnAddBed").onclick = () => {
-    const label = $("newBedLabel").value.trim();
-    const summary = $("newBedSummary").value.trim();
-    if (!label) return alert("请输入床位代号（如：12床-胃癌术后）");
-
-    patients.unshift({
-      id: "p_" + Date.now(),
-      label,
-      summary,
-      createdAt: Date.now()
-    });
-    $("newBedLabel").value = "";
-    $("newBedSummary").value = "";
-    saveState();
-    renderBeds();
+  const DEFAULT_TPLS = {
+    "日常查房": "书写规范的外科日常病程记录（纯文本，不要使用Markdown符号或编号）：依次自然衔接患者一般情况（精神、睡眠、饮食、二便/排气）、专科阳性体征及关键阴性体征、最新辅助检查异常结果及动态变化、当前病情评估与今日诊疗计划。缺失的具体数值用[待补]占位。",
+    "术后病程": "书写规范的外科术后病程记录（纯文本，不要使用Markdown符号或编号）：明确术后天数，记录生命体征平稳情况、胃肠功能恢复（排气排便、进食耐受）、切口敷料情况、各引流管性状及引流量变化、复查化验指标趋势，以及术后康复与对症支持计划。缺失数值用[待补]占位。",
+    "输血记录": "书写规范的输血前评估或输血后病程记录（纯文本，不要使用Markdown符号或编号）：写明输血指征（结合血红蛋白/凝血指标及临床症状）、拟输注或已输注血液制品类型及剂量、输血过程是否顺利、有无发热/皮疹/过敏等不良反应，以及输血后复查血常规评估疗效的计划。",
+    "首次病程": "书写规范的首次病程记录核心段落（纯文本，不要使用Markdown符号或编号）：包括病例特点（精炼概括主诉、现病史、关键阳性体征及辅助检查）、拟诊讨论（诊断依据及主要鉴别诊断）、以及完整的初步诊疗计划（完善检查、围手术期准备/保守治疗方案及病情告知）。"
   };
 
-  function renderBeds() {
-    const box = $("bedListContainer");
-    if (patients.length === 0) {
-      box.innerHTML = `<div class="empty-state">暂无管床病人，请在上方添加床位卡片。</div>`;
+  // 智能合并配置：保留用户已填的 Key/密码，未填项自动继承管理员最新预设
+  function loadConfig() {
+    const saved = JSON.parse(localStorage.getItem(KEYS.CFG) || "null") || {};
+    return {
+      mode: saved.mode || ADMIN_DEFAULTS.mode,
+      directUrl: saved.directUrl || ADMIN_DEFAULTS.directUrl,
+      apiKey: saved.apiKey || "",
+      relayUrl: saved.relayUrl || ADMIN_DEFAULTS.relayUrl,
+      accessToken: saved.accessToken || "",
+      model: saved.model || ADMIN_DEFAULTS.model
+    };
+  }
+
+  let state = {
+    cfg: loadConfig(),
+    beds: JSON.parse(localStorage.getItem(KEYS.BEDS) || "[]"),
+    tpls: JSON.parse(localStorage.getItem(KEYS.TPLS) || "null") || { ...DEFAULT_TPLS },
+    curBedId: null,
+    curTplKey: "日常查房",
+    maskPct: 14,
+    rawImages: [],
+    maskedImages: []
+  };
+
+  function persist() {
+    localStorage.setItem(KEYS.CFG, JSON.stringify(state.cfg));
+    localStorage.setItem(KEYS.BEDS, JSON.stringify(state.beds));
+    localStorage.setItem(KEYS.TPLS, JSON.stringify(state.tpls));
+  }
+
+  // ====== 术后天数计算 ======
+  function calcPod(opDateStr) {
+    if (!opDateStr) return null;
+    const op = new Date(opDateStr + "T00:00:00");
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.floor((today - op) / (1000 * 60 * 60 * 24));
+    if (isNaN(diff)) return null;
+    if (diff < 0) return `拟术前（距手术 ${Math.abs(diff)} 天）`;
+    if (diff === 0) return "手术当日";
+    return `术后第 ${diff} 天`;
+  }
+
+  // ====== 视图切换 ======
+  function renderHome() {
+    const list = document.getElementById("bedList");
+    if (!state.beds.length) {
+      list.innerHTML = `<div class="card muted" style="text-align:center;">暂无床位卡片，请在上方添加一个测试床位。</div>`;
       return;
     }
-    box.innerHTML = patients.map((p) => {
-      const pDrafts = drafts.filter((d) => d.patientId === p.id);
-      const pendingCount = pDrafts.filter((d) => d.status === "pending").length;
+    list.innerHTML = state.beds.map(b => {
+      const pod = calcPod(b.opDate);
+      const count = (b.drafts || []).length;
       return `
-        <div class="bed-card">
-          <div class="bed-header">
-            <div class="bed-title">${escapeHtml(p.label)}</div>
-            ${pendingCount > 0 ? `<span class="status-pill status-pending">${pendingCount} 条待录入</span>` : `<span class="status-pill status-done">共 ${pDrafts.length} 条</span>`}
+        <div class="bed-item">
+          <div class="space-between">
+            <div>
+              <strong>${escapeHtml(b.name)}</strong>
+              ${pod ? `<span class="badge blue" style="margin-left:6px;">${pod}</span>` : ""}
+            </div>
+            <button class="sm danger" onclick="deleteBed('${b.id}')">删除</button>
           </div>
-          <div class="bed-meta">${p.summary ? escapeHtml(p.summary) : "未填脱敏背景摘要"}</div>
-          <div class="bed-actions">
-            <button class="btn btn-dark" onclick="openWorkspace('${p.id}')">写病历 / 看草稿</button>
-            <button class="btn btn-danger-outline" onclick="dischargePatient('${p.id}')">出院清空</button>
+          <div class="space-between" style="margin-top:10px;">
+            <span class="muted">已存草稿：${count} 条</span>
+            <button class="primary sm" onclick="openBed('${b.id}')">写病历 / 看草稿</button>
           </div>
         </div>
       `;
     }).join("");
   }
 
-  window.dischargePatient = (pid) => {
-    const p = patients.find((x) => x.id === pid);
-    if (!p) return;
-    if (!confirm(`确认将「${p.label}」办理出院并彻底清空其所有本地病历草稿吗？此操作不可恢复。`)) return;
-    patients = patients.filter((x) => x.id !== pid);
-    drafts = drafts.filter((d) => d.patientId !== pid);
-    saveState();
-    renderBeds();
-  };
-
-  window.openWorkspace = (pid) => {
-    currentPatientId = pid;
-    rawFiles = [];
-    processedImages = [];
-    $("doctorNotes").value = "";
-    $("statusMsg").textContent = "";
-    rebuildPreviews();
-    switchView("workspace");
-  };
-
-  $("btnBackToBeds").onclick = () => {
-    rawFiles = [];
-    processedImages = [];
-    switchView("beds");
-  };
-
-  function renderWorkspace() {
-    const p = patients.find((x) => x.id === currentPatientId);
-    if (!p) return switchView("beds");
-    $("wsBedLabel").textContent = p.label;
-    $("wsBedSummary").value = p.summary || "";
-    $("wsBedSummary").onchange = (e) => {
-      p.summary = e.target.value.trim();
-      saveState();
-    };
-    renderTemplates();
-    renderWsDrafts();
-  }
-
-  function renderTemplates() {
-    const container = $("tplTabs");
-    container.innerHTML = "";
-    Object.keys(templates).forEach((name) => {
-      const btn = document.createElement("button");
-      btn.className = "tpl-tab" + (name === activeTpl ? " active" : "");
-      btn.textContent = name;
-      btn.onclick = () => {
-        activeTpl = name;
-        $("tplContent").value = templates[name];
-        renderTemplates();
-      };
-      container.appendChild(btn);
+  function addBed() {
+    const nameEl = document.getElementById("newBedName");
+    const dateEl = document.getElementById("newBedOpDate");
+    const name = nameEl.value.trim();
+    if (!name) return alert("请输入床位代号");
+    state.beds.unshift({
+      id: "bed_" + Date.now(),
+      name,
+      opDate: dateEl.value || "",
+      drafts: []
     });
-    $("tplContent").value = templates[activeTpl];
+    nameEl.value = "";
+    dateEl.value = "";
+    persist();
+    renderHome();
   }
 
-  $("btnToggleTplEdit").onclick = () => $("tplEditArea").classList.toggle("hidden");
-  $("btnSaveTpl").onclick = () => {
-    templates[activeTpl] = $("tplContent").value.trim();
-    localStorage.setItem("emr_templates", JSON.stringify(templates));
-    $("tplEditArea").classList.add("hidden");
-    showStatus(`模板「${activeTpl}」已更新`);
-  };
+  function deleteBed(id) {
+    if (!confirm("确定删除该床位及其本地草稿？")) return;
+    state.beds = state.beds.filter(b => b.id !== id);
+    persist();
+    renderHome();
+  }
 
-  function processImageFile(file, maskPercent) {
-    return new Promise((resolve, reject) => {
+  function openBed(id) {
+    state.curBedId = id;
+    const bed = getCurBed();
+    if (!bed) return;
+    document.getElementById("homeView").classList.add("hidden");
+    document.getElementById("workView").classList.remove("hidden");
+    document.getElementById("btnBack").classList.remove("hidden");
+    document.getElementById("headerTitle").textContent = "写病历工作区";
+    document.getElementById("resultCard").classList.add("hidden");
+    document.getElementById("genError").classList.add("hidden");
+    clearImages();
+    renderBedHeader();
+    renderTplButtons();
+    renderDraftHistory();
+  }
+
+  function goHome() {
+    state.curBedId = null;
+    document.getElementById("workView").classList.add("hidden");
+    document.getElementById("homeView").classList.remove("hidden");
+    document.getElementById("btnBack").classList.add("hidden");
+    document.getElementById("headerTitle").textContent = "床位管理";
+    renderHome();
+  }
+
+  function getCurBed() {
+    return state.beds.find(b => b.id === state.curBedId);
+  }
+
+  function renderBedHeader() {
+    const bed = getCurBed();
+    if (!bed) return;
+    document.getElementById("curBedTitle").textContent = bed.name;
+    const pod = calcPod(bed.opDate);
+    const podEl = document.getElementById("curBedPod");
+    if (pod) {
+      podEl.textContent = pod;
+      podEl.classList.remove("hidden");
+    } else {
+      podEl.classList.add("hidden");
+    }
+  }
+
+  function editCurrentBedName() {
+    const bed = getCurBed();
+    if (!bed) return;
+    const val = prompt("请输入新的床位代号（勿填真实姓名）：", bed.name || "");
+    if (val === null || !val.trim()) return;
+    bed.name = val.trim();
+    persist();
+    renderBedHeader();
+  }
+
+  function editCurrentOpDate() {
+    const bed = getCurBed();
+    if (!bed) return;
+    const val = prompt("请输入手术日期（格式 YYYY-MM-DD，留空则清除）：", bed.opDate || "");
+    if (val === null) return;
+    bed.opDate = val.trim();
+    persist();
+    renderBedHeader();
+  }
+
+  // ====== 图片上传与本地 Canvas 顶部打码 ======
+  function handleImages(files) {
+    if (!files || !files.length) return;
+    Array.from(files).forEach(file => {
       const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1400;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          if (maskPercent > 0) {
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(0, 0, w, Math.round(h * (maskPercent / 100)));
-          }
-          resolve(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
+      reader.onload = e => {
+        state.rawImages.push(e.target.result);
+        rebuildMaskedImages();
       };
-      reader.onerror = reject;
       reader.readAsDataURL(file);
     });
+    document.getElementById("imgInput").value = "";
   }
 
-  async function rebuildPreviews() {
-    const maskPercent = parseInt($("maskRange").value, 10);
-    processedImages = [];
-    const grid = $("previewGrid");
-    grid.innerHTML = "";
-    $("imgCount").textContent = rawFiles.length ? `已选 ${rawFiles.length} 张` : "未选择";
+  function updateMaskPct(val) {
+    state.maskPct = Number(val);
+    document.getElementById("maskPctLabel").textContent = val + "%";
+    rebuildMaskedImages();
+  }
 
-    for (let i = 0; i < rawFiles.length; i++) {
-      const base64 = await processImageFile(rawFiles[i], maskPercent);
-      processedImages.push(base64);
-      const item = document.createElement("div");
-      item.className = "preview-item";
-      item.innerHTML = `<img src="${base64}" /><button class="preview-del">×</button>`;
-      item.querySelector(".preview-del").onclick = () => {
-        rawFiles.splice(i, 1);
-        rebuildPreviews();
+  function rebuildMaskedImages() {
+    const grid = document.getElementById("previewGrid");
+    if (!state.rawImages.length) {
+      state.maskedImages = [];
+      grid.innerHTML = "";
+      return;
+    }
+    Promise.all(state.rawImages.map(src => maskTopBar(src, state.maskPct))).then(results => {
+      state.maskedImages = results;
+      grid.innerHTML = results.map((src, idx) => `
+        <div class="preview-box">
+          <img src="${src}" alt="脱敏图" />
+          <button class="del-img" onclick="removeImage(${idx})">删</button>
+        </div>
+      `).join("");
+    });
+  }
+
+  function maskTopBar(dataUrl, pct) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1280;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const maskH = Math.round(h * (pct / 100));
+        if (maskH > 0) {
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(0, 0, w, maskH);
+        }
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
       };
-      grid.appendChild(item);
+      img.src = dataUrl;
+    });
+  }
+
+  function removeImage(idx) {
+    state.rawImages.splice(idx, 1);
+    rebuildMaskedImages();
+  }
+
+  function clearImages() {
+    state.rawImages = [];
+    state.maskedImages = [];
+    document.getElementById("previewGrid").innerHTML = "";
+  }
+
+  // ====== 模板管理 ======
+  function renderTplButtons() {
+    const group = document.getElementById("tplGroup");
+    group.innerHTML = Object.keys(state.tpls).map(k => `
+      <button class="sm tpl-btn ${state.curTplKey === k ? "active" : ""}" onclick="selectTpl('${k}')">${escapeHtml(k)}</button>
+    `).join("");
+  }
+
+  function selectTpl(k) {
+    state.curTplKey = k;
+    renderTplButtons();
+    if (!document.getElementById("tplEditorBox").classList.contains("hidden")) {
+      document.getElementById("tplEditorText").value = state.tpls[k];
     }
   }
 
-  $("imgInput").onchange = (e) => {
-    rawFiles = rawFiles.concat(Array.from(e.target.files || []));
-    e.target.value = "";
-    rebuildPreviews();
-  };
-  $("btnClearImgs").onclick = () => { rawFiles = []; rebuildPreviews(); };
-  $("maskRange").oninput = (e) => {
-    $("maskVal").textContent = e.target.value + "%";
-    localStorage.setItem("emr_mask_percent", e.target.value);
-  };
-  $("maskRange").onchange = () => { if (rawFiles.length) rebuildPreviews(); };
-
-  function showStatus(msg, isError = false) {
-    const el = $("statusMsg");
-    el.textContent = msg;
-    el.className = "status-msg" + (isError ? " error" : "");
+  function toggleTplEditor() {
+    const box = document.getElementById("tplEditorBox");
+    box.classList.toggle("hidden");
+    if (!box.classList.contains("hidden")) {
+      document.getElementById("tplEditorText").value = state.tpls[state.curTplKey] || "";
+    }
   }
 
-  $("btnGenerate").onclick = async () => {
-    const mode = localStorage.getItem("emr_auth_mode") || "relay";
-    const url = localStorage.getItem("emr_worker_url");
-    const token = localStorage.getItem("emr_access_token");
-    const model = localStorage.getItem("emr_model_name") || "qwen-vl-max";
-    const p = patients.find((x) => x.id === currentPatientId);
-    const notes = $("doctorNotes").value.trim();
+  function saveTplEdit() {
+    state.tpls[state.curTplKey] = document.getElementById("tplEditorText").value.trim();
+    persist();
+    toggleTplEditor();
+    alert("模板已保存在本机");
+  }
 
-    if (!url || !token) {
-      $("settingsPanel").classList.remove("hidden");
-      return showStatus("请先点右上角「接口设置」填写接口地址和密码/Key", true);
+  // ====== 核心：调用 AI 生成病历 ======
+  async function generateRecord() {
+    const bed = getCurBed();
+    if (!bed) return;
+
+    const oral = document.getElementById("oralInput").value.trim();
+    if (!oral && !state.maskedImages.length) {
+      return alert("请至少上传一张截图，或输入一句查房所见。");
     }
-    if (processedImages.length === 0 && !notes) {
-      return showStatus("请至少上传一张截图或输入查房口述", true);
+
+    const carryPrev = document.getElementById("chkCarryPrev").checked;
+    const briefExpand = document.getElementById("chkBriefExpand").checked;
+    const searchGuide = document.getElementById("chkSearchGuide").checked;
+    const pod = calcPod(bed.opDate);
+    const prevDraft = (carryPrev && bed.drafts && bed.drafts.length) ? bed.drafts[0].record : "";
+
+    const systemPrompt = `你是一名严谨的三甲医院外科高年资住院总医师，协助临床医生将脱敏后的病历截图和查房口述整理为高质量病程记录底稿。
+
+【严格输出格式】
+必须按以下两个分隔标记输出，不要输出任何其他寒暄或解释：
+===CHECKLIST===
+（此处列出给医生过目的核对项，分条简明写出：
+1. 【质控防漏预警】：自动扫描截图中的所有异常检验/检查指标（如低钾、低蛋白、贫血、白细胞/CRP升高、肝肾功能异常等），与医生口述比对。如果某项异常在口述中未提及处理方案或复查计划，必须在此用“⚠️”明确提醒医生补充，防止质控扣分！
+2. 【医保与特殊用药指征】：若涉及人血白蛋白、输血、肠内/肠外营养、特殊级抗生素等，列出从截图中提取的支撑数值（如Alb、Hb、感染指标）供核对；若缺少支撑依据，明确提醒。
+3. 【纵向逻辑与补全核对】：若有上一条病程，指出本次与昨日的变化或潜在矛盾；若开启了极简扩写，列出本次自动补全的常规阴性项及[待补]项。
+4. 【指南/共识出处核对】（仅当开启联网检索指南时输出）：列出本次引用的权威诊疗指南或专家共识的准确全称、发布年份及对应核心推荐意见，供医生核实，严禁编造不存在的指南年份。）
+===RECORD===
+（此处输出可直接粘贴进病历系统的纯文本病程正文。严禁使用Markdown符号如**、#、-，严禁出现患者姓名或住院号。）
+
+【核心临床规则】
+1. 质控闭环：正文中的诊疗计划需回应截图中的主要异常值，严禁编造未提供的具体数值（缺失数值一律用[待补]占位）。
+2. 纵向连续性：若提供了“术后天数”和“上一条病程”，必须自然体现病情演变趋势（如较前好转、引流减少、指标回落），避免机械重复昨日体征。
+3. 医保合规指征：当口述或截图涉及输血、人血白蛋白、肠内/肠外营养支持或升级抗生素时，自动结合截图里的化验/临床指标，在诊疗计划中顺手补齐规范的用药指征说明。`;
+
+    let userText = `【当前模板类型】：${state.curTplKey}\n【模板要求】：${state.tpls[state.curTplKey]}\n`;
+    if (pod) userText += `【时间锚点】：今日为${pod}\n`;
+    if (briefExpand) {
+      userText += `【智能底稿生成器（极简扩写）已开启】：医生查房时间紧，仅提供了核心阳性发现。请围绕阳性发现展开重点描述，未提及的常规项（一般情况、精神睡眠、心肺听诊、其他未受累部位体征）按临床常规阴性状态自然补全，并自动延伸符合外科常规的病情评估与观察计划；但具体生命体征/引流量/化验数字不得编造，用[待补]占位。\n`;
+    }
+    if (searchGuide) {
+      userText += `【联网检索诊疗指南已开启】：请联网检索与本病例高度相关的最新权威诊疗指南或专家共识（如中华医学会外科学分会、CSCO、中国加速康复外科/围手术期营养共识、NCCN等），在病程的诊疗分析/计划中自然融入规范的循证依据，并务必在CHECKLIST中列出准确的指南名称与年份供医生复核。\n`;
+    }
+    if (prevDraft) {
+      userText += `【上一条病程参考（用于纵向对比，勿照抄）】：\n${prevDraft}\n`;
+    }
+    userText += `【本次查房口述/补充】：\n${oral || "（无额外口述，请依据截图提取）"}`;
+
+    const contentParts = [{ type: "text", text: userText }];
+    state.maskedImages.forEach(b64 => {
+      contentParts.push({
+        type: "image_url",
+        image_url: { url: b64 }
+      });
+    });
+
+    const payload = {
+      model: state.cfg.model || "qwen-vl-max",
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: contentParts }
+      ]
+    };
+
+    // 勾选“联网检索指南”时，向阿里云百炼传递联网搜索参数
+    if (searchGuide) {
+      payload.enable_search = true;
     }
 
-    $("btnGenerate").disabled = true;
-    $("btnGenerate").textContent = "正在分析脱敏资料并生成...";
-    showStatus("");
-
-    const systemPrompt = `你是一名严谨的临床医生病历书写助手。请根据提供的脱敏病历截图、脱敏临床背景和查房口述，严格按指定模板生成病历。
-核心红线（防幻觉）：
-1. 只能提取图片和文字中明确出现的数据与事实，严禁编造或推算未提及的体征与化验值；缺失关键项输出“[待补]”。
-2. 病历正文必须是完全纯净的中文纯文本，严禁使用任何 Markdown 符号（如 **、#、-、* 等）。
-3. 严格返回如下 JSON 格式，不输出额外解释：
-{
-  "verify": "逐条列出从截图中提取的关键异常数值和医嘱变动，方便医生快速核对",
-  "record": "可直接复制进医院电子病历系统的纯文本病历正文"
-}`;
-
-    const promptText = [
-      `【当前模板：${activeTpl}】\n${templates[activeTpl]}`,
-      p.summary ? `【患者脱敏背景】\n${p.summary}` : "",
-      `【医生查房口述】\n${notes || "无额外口述，请仅根据截图提取信息。"}`
-    ].filter(Boolean).join("\n\n");
-
-    const userContent = [
-      { type: "text", text: promptText },
-      ...processedImages.map((b64) => ({ type: "image_url", image_url: { url: b64 } }))
-    ];
-
-    const reqHeaders = { "Content-Type": "application/json" };
-    if (mode === "direct") {
-      reqHeaders["Authorization"] = "Bearer " + token;
-    } else {
-      reqHeaders["X-Access-Token"] = token;
-    }
+    const btn = document.getElementById("btnGenerate");
+    const errBox = document.getElementById("genError");
+    errBox.classList.add("hidden");
+    btn.disabled = true;
+    btn.textContent = searchGuide ? "正在联网检索指南并生成病历..." : "正在分析截图与质控核对...";
 
     try {
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: reqHeaders,
-        body: JSON.stringify({
-          model,
-          temperature: 0.1,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userContent }
-          ]
-        })
-      });
-
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error?.message || data.error || `HTTP ${resp.status}`);
-
-      const rawText = data.choices?.[0]?.message?.content || "";
-      let verifyText = "未能自动解析核对项，请直接核对正文。";
-      let recordText = rawText;
-
-      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-      if (jsonMatch) {
-        try {
-          const parsed = JSON.parse(jsonMatch[0]);
-          if (parsed.verify) verifyText = parsed.verify;
-          if (parsed.record) recordText = parsed.record;
-        } catch (e) {}
+      let url = "";
+      let headers = { "Content-Type": "application/json" };
+      if (state.cfg.mode === "relay") {
+        if (!state.cfg.relayUrl) throw new Error("请先在右上角【接口设置】填入中转接口地址");
+        url = state.cfg.relayUrl.trim();
+        headers["X-Access-Token"] = (state.cfg.accessToken || "").trim();
+      } else {
+        if (!state.cfg.directUrl || !state.cfg.apiKey) {
+          throw new Error("请先在右上角【接口设置】填入官方接口地址和 API Key");
+        }
+        url = state.cfg.directUrl.trim();
+        headers["Authorization"] = "Bearer " + state.cfg.apiKey.trim();
       }
 
-      drafts.unshift({
-        id: "d_" + Date.now(),
-        patientId: p.id,
-        templateName: activeTpl,
-        verify: verifyText,
-        record: cleanPlainText(recordText),
-        status: "pending",
-        createdAt: Date.now()
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
       });
-      saveState();
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.error?.message || data?.error || data?.message || ("HTTP " + res.status);
+        throw new Error(msg);
+      }
 
-      rawFiles = [];
-      processedImages = [];
-      $("doctorNotes").value = "";
-      rebuildPreviews();
-      renderWsDrafts();
-      showStatus("已生成并存入本床位「待录入」草稿");
-    } catch (err) {
-      showStatus("生成失败：" + err.message, true);
+      const rawText = data?.choices?.[0]?.message?.content || "";
+      if (!rawText) throw new Error("模型未返回有效内容");
+
+      let checklist = "未检测到特殊质控异常项，请常规核对数值。";
+      let record = rawText;
+      if (rawText.includes("===RECORD===")) {
+        const parts = rawText.split("===RECORD===");
+        checklist = parts[0].replace("===CHECKLIST===", "").trim() || checklist;
+        record = parts[1].trim();
+      }
+
+      document.getElementById("checklistOutput").textContent = checklist;
+      document.getElementById("recordOutput").value = record;
+      document.getElementById("resultCard").classList.remove("hidden");
+
+      // 存入床位历史草稿
+      bed.drafts = bed.drafts || [];
+      bed.drafts.unshift({
+        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+        tpl: state.curTplKey,
+        checklist,
+        record
+      });
+      if (bed.drafts.length > 10) bed.drafts = bed.drafts.slice(0, 10);
+      persist();
+      renderDraftHistory();
+    } catch (e) {
+      errBox.textContent = "生成失败：" + e.message;
+      errBox.classList.remove("hidden");
     } finally {
-      $("btnGenerate").disabled = false;
-      $("btnGenerate").textContent = "生成病历并存入该床位";
+      btn.disabled = false;
+      btn.textContent = "生成病历并存入该床位";
     }
-  };
-
-  function buildDraftCardHtml(d, showBedLabel = false) {
-    const p = patients.find((x) => x.id === d.patientId);
-    const bedTitle = p ? p.label : "未知床位";
-    const isPending = d.status === "pending";
-    return `
-      <div class="draft-item">
-        <div class="draft-head">
-          <div>
-            ${showBedLabel ? `<strong style="margin-right:6px;">${escapeHtml(bedTitle)}</strong>` : ""}
-            <span>${escapeHtml(d.templateName)}</span>
-            <span style="color:var(--muted); font-size:12px; margin-left:6px;">${formatTime(d.createdAt)}</span>
-          </div>
-          <span class="status-pill ${isPending ? "status-pending" : "status-done"}">${isPending ? "待录入" : "已录入"}</span>
-        </div>
-        <div class="verify-box"><strong>核对项：</strong>\n${escapeHtml(d.verify)}</div>
-        <textarea class="draft-textarea" onchange="updateDraftText('${d.id}', this.value)">${escapeHtml(d.record)}</textarea>
-        <div class="draft-actions">
-          <button class="btn btn-success" onclick="copyDraft('${d.id}', this)">一键复制纯文本</button>
-          <button class="btn" onclick="toggleDraftStatus('${d.id}')">${isPending ? "标记已录入" : "改回待录入"}</button>
-          <button class="btn btn-danger-outline" style="flex:0 0 auto;" onclick="deleteDraft('${d.id}')">删</button>
-        </div>
-      </div>
-    `;
   }
 
-  function renderWsDrafts() {
-    const list = drafts.filter((d) => d.patientId === currentPatientId);
-    const box = $("wsDraftList");
-    if (list.length === 0) {
-      box.innerHTML = `<div class="empty-state">本床位暂无病历草稿。</div>`;
-      return;
-    }
-    box.innerHTML = list.map((d) => buildDraftCardHtml(d, false)).join("");
-  }
-
-  function renderPendingList() {
-    const list = drafts.filter((d) => d.status === "pending");
-    const box = $("pendingListContainer");
-    if (list.length === 0) {
-      box.innerHTML = `<div class="empty-state">所有病历均已录入电脑，暂无待处理草稿。</div>`;
-      return;
-    }
-    box.innerHTML = list.map((d) => buildDraftCardHtml(d, true)).join("");
-  }
-
-  window.updateDraftText = (did, val) => {
-    const d = drafts.find((x) => x.id === did);
-    if (d) { d.record = cleanPlainText(val); saveState(); }
-  };
-
-  window.copyDraft = async (did, btn) => {
-    const d = drafts.find((x) => x.id === did);
-    if (!d) return;
-    const text = cleanPlainText(d.record);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
+  function copyRecord() {
+    const text = document.getElementById("recordOutput").value;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => alert("已复制病历正文")).catch(() => {
+      document.getElementById("recordOutput").select();
       document.execCommand("copy");
-      document.body.removeChild(ta);
+      alert("已复制病历正文");
+    });
+  }
+
+  function renderDraftHistory() {
+    const bed = getCurBed();
+    const box = document.getElementById("draftHistory");
+    const drafts = (bed && bed.drafts) || [];
+    if (!drafts.length) {
+      box.innerHTML = `<div class="muted" style="margin-top:8px;">暂无历史草稿</div>`;
+      return;
     }
-    const old = btn.textContent;
-    btn.textContent = "已复制！";
-    setTimeout(() => (btn.textContent = old), 1500);
-  };
+    box.innerHTML = drafts.map((d, idx) => `
+      <div class="history-item">
+        <div class="space-between">
+          <span class="muted">${escapeHtml(d.time)} · ${escapeHtml(d.tpl)}</span>
+          <button class="sm" onclick="copyDraft(${idx})">复制</button>
+        </div>
+        <div class="history-text">${escapeHtml(d.record)}</div>
+      </div>
+    `).join("");
+  }
 
-  window.toggleDraftStatus = (did) => {
-    const d = drafts.find((x) => x.id === did);
-    if (!d) return;
-    d.status = d.status === "pending" ? "done" : "pending";
-    saveState();
-    if (currentView === "workspace") renderWsDrafts();
-    if (currentView === "pending") renderPendingList();
-  };
+  function copyDraft(idx) {
+    const bed = getCurBed();
+    if (!bed || !bed.drafts[idx]) return;
+    navigator.clipboard.writeText(bed.drafts[idx].record).then(() => alert("已复制该条草稿"));
+  }
 
-  window.deleteDraft = (did) => {
-    if (!confirm("确认删除这条草稿？")) return;
-    drafts = drafts.filter((x) => x.id !== did);
-    saveState();
-    if (currentView === "workspace") renderWsDrafts();
-    if (currentView === "pending") renderPendingList();
-  };
+  function clearBedDrafts() {
+    const bed = getCurBed();
+    if (!bed || !confirm("确定清空该床位所有历史草稿？")) return;
+    bed.drafts = [];
+    persist();
+    renderDraftHistory();
+  }
 
-  updatePendingBadge();
-  renderBeds();
+  // ====== 接口设置弹窗 ======
+  function openSettings() {
+    document.getElementById("cfgMode").value = state.cfg.mode;
+    document.getElementById("cfgDirectUrl").value = state.cfg.directUrl;
+    document.getElementById("cfgApiKey").value = state.cfg.apiKey;
+    document.getElementById("cfgRelayUrl").value = state.cfg.relayUrl;
+    document.getElementById("cfgAccessToken").value = state.cfg.accessToken;
+    document.getElementById("cfgModel").value = state.cfg.model;
+    toggleModeFields();
+    document.getElementById("settingsModal").classList.remove("hidden");
+  }
+
+  function closeSettings() {
+    document.getElementById("settingsModal").classList.add("hidden");
+  }
+
+  function toggleModeFields() {
+    const mode = document.getElementById("cfgMode").value;
+    document.getElementById("directFields").classList.toggle("hidden", mode !== "direct");
+    document.getElementById("relayFields").classList.toggle("hidden", mode !== "relay");
+  }
+
+  function saveSettings() {
+    state.cfg = {
+      mode: document.getElementById("cfgMode").value,
+      directUrl: document.getElementById("cfgDirectUrl").value.trim(),
+      apiKey: document.getElementById("cfgApiKey").value.trim(),
+      relayUrl: document.getElementById("cfgRelayUrl").value.trim(),
+      accessToken: document.getElementById("cfgAccessToken").value.trim(),
+      model: document.getElementById("cfgModel").value.trim() || ADMIN_DEFAULTS.model
+    };
+    persist();
+    closeSettings();
+    alert("接口配置已保存在本机");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // 初始化
+  renderHome();
 </script>
 </body>
 </html>
