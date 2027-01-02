@@ -3,254 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>临床病历助手 v2.1</title>
+  <title>临床病历助手 v2.2</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #111827;
-      --accent: #2563eb;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --danger-bg: #fef2f2;
-      --danger-text: #b91c1c;
-      --radius: 10px;
+      --bg: #f6f7f9; --card: #ffffff; --text: #111827; --muted: #6b7280;
+      --border: #e5e7eb; --primary: #111827; --accent: #2563eb;
+      --warn-bg: #fffbeb; --warn-border: #f59e0b;
+      --danger-bg: #fef2f2; --danger-text: #b91c1c; --radius: 10px;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    header h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
     }
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .space-between {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     input[type="text"], input[type="password"], input[type="date"], select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: inherit;
+      background: #fff; color: var(--text);
     }
     textarea { resize: vertical; min-height: 96px; }
     button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
     }
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    button.accent {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    button.danger {
-      color: var(--danger-text);
-      border-color: #fecaca;
-      background: var(--danger-bg);
-    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.danger { color: var(--danger-text); border-color: #fecaca; background: var(--danger-bg); }
     button.sm { padding: 5px 10px; font-size: 12px; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #f3f4f6;
-      color: #374151;
+      display: inline-block; font-size: 12px; padding: 2px 8px;
+      border-radius: 999px; background: #f3f4f6; color: #374151;
     }
     .badge.blue { background: #eff6ff; color: #1d4ed8; }
     .muted { color: var(--muted); font-size: 12px; }
-    .section-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 10px 0;
-    }
+    .section-title { font-size: 14px; font-weight: 600; margin: 0 0 10px 0; }
     .bed-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fff;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; margin-top: 10px; background: #fff;
     }
-    .tpl-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .tpl-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .tpl-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tpl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px; margin-top: 10px;
     }
     .preview-box {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      background: #000;
+      position: relative; border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden; background: #000;
     }
-    .preview-box img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      display: block;
-    }
+    .preview-box img { width: 100%; height: 120px; object-fit: cover; display: block; }
     .preview-box .del-img {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      background: rgba(0,0,0,0.7);
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-size: 11px;
+      position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.7);
+      color: #fff; border: none; border-radius: 4px; padding: 2px 6px; font-size: 11px;
     }
     .checklist-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin-bottom: 12px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      border-radius: 8px; padding: 12px; font-size: 13px;
+      white-space: pre-wrap; margin-bottom: 12px;
     }
     .error-box {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-top: 10px;
+      background: var(--danger-bg); color: var(--danger-text);
+      border: 1px solid #fecaca; border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; margin-top: 10px;
     }
     .switch-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13px;
-      padding: 8px 10px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 8px;
-      cursor: pointer;
+      display: flex; align-items: flex-start; gap: 8px; font-size: 13px;
+      padding: 8px 10px; background: #f9fafb; border: 1px solid var(--border);
+      border-radius: 8px; margin-top: 8px; cursor: pointer;
     }
-    .switch-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
+    .switch-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
     .hidden { display: none !important; }
-
-    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 500px;
-      border-radius: 12px;
-      padding: 18px;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: #fff; width: 100%; max-width: 440px;
+      border-radius: 12px; padding: 20px; max-height: 90vh; overflow-y: auto;
     }
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 5px;
-    }
-    .history-item {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 10px;
-    }
+    .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+    .history-item { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
     .history-text {
-      font-size: 13px;
-      white-space: pre-wrap;
-      background: #f9fafb;
-      padding: 10px;
-      border-radius: 6px;
-      margin-top: 6px;
+      font-size: 13px; white-space: pre-wrap; background: #f9fafb;
+      padding: 10px; border-radius: 6px; margin-top: 6px;
     }
   </style>
 </head>
@@ -261,7 +115,11 @@
     <button id="btnBack" class="sm hidden" onclick="goHome()">← 返回床位</button>
     <h1 id="headerTitle">床位管理</h1>
   </div>
-  <button class="sm" onclick="openSettings()">接口设置</button>
+  <div class="row">
+    <span id="userBadge" class="badge hidden"></span>
+    <button id="btnLogout" class="sm hidden" onclick="logout()">退出</button>
+    <button class="sm" onclick="openSettings()">设置</button>
+  </div>
 </header>
 
 <div class="container">
@@ -278,7 +136,6 @@
       </div>
       <button class="primary" style="width:100%" onclick="addBed()">+ 添加床位卡片</button>
     </div>
-
     <div id="bedList"></div>
   </div>
 
@@ -295,10 +152,9 @@
           <button class="sm" onclick="editCurrentOpDate()">修改手术日</button>
         </div>
       </div>
-      <div class="muted" style="margin-top:4px;">所有图片仅在本机浏览器完成顶部打码，草稿仅存本机。</div>
+      <div class="muted" style="margin-top:4px;">图片仅在本机完成顶部打码，床位与草稿仅存本机浏览器，互不可见。</div>
     </div>
 
-    <!-- 1. 上传与打码 -->
     <div class="card">
       <div class="space-between" style="margin-bottom:8px;">
         <div class="section-title" style="margin:0;">1. 上传病历/化验截图（自动顶部打码）</div>
@@ -312,7 +168,6 @@
       <div id="previewGrid" class="preview-grid"></div>
     </div>
 
-    <!-- 2. 模板选择 -->
     <div class="card">
       <div class="space-between" style="margin-bottom:8px;">
         <div class="section-title" style="margin:0;">2. 选择病程模板</div>
@@ -328,7 +183,6 @@
       </div>
     </div>
 
-    <!-- 3. 查房所见与增强开关 -->
     <div class="card">
       <div class="section-title">3. 查房所见 / 语音口述（支持极简阳性体征）</div>
       <textarea id="oralInput" placeholder="点击输入法语音键口述，如：已排气，腹软，切口少量淡血性渗液，拟予补钾、输注人血白蛋白...（切勿念出患者姓名）"></textarea>
@@ -337,34 +191,29 @@
         <input id="chkCarryPrev" type="checkbox" checked />
         <span><strong>附带上一条病程</strong>（自动对比趋势、防与昨日逻辑冲突）</span>
       </label>
-
       <label class="switch-row">
         <input id="chkBriefExpand" type="checkbox" />
-        <span><strong>智能底稿生成器（极简扩写）</strong>（仅填1~2个阳性体征时，自动补全常规阴性项与外科诊疗计划，缺失数字留[待补]）</span>
+        <span><strong>智能底稿生成器（极简扩写）</strong>（仅填1~2个阳性体征时，自动补全常规阴性项与外科诊疗计划）</span>
       </label>
-
       <label class="switch-row">
         <input id="chkSearchGuide" type="checkbox" />
-        <span><strong>联网检索诊疗指南/专家共识</strong>（适合首程、上级查房、术前/疑难讨论；将先在核对区列出指南出处供复核）</span>
+        <span><strong>联网检索诊疗指南/专家共识</strong>（适合首程、上级查房、疑难讨论；核对区先列出处）</span>
       </label>
 
       <button id="btnGenerate" class="accent" style="width:100%;margin-top:12px;padding:12px;" onclick="generateRecord()">生成病历并存入该床位</button>
       <div id="genError" class="error-box hidden"></div>
     </div>
 
-    <!-- 4. 生成结果 -->
     <div id="resultCard" class="card hidden">
       <div class="section-title">质控雷达 · 医保指征 · 指南出处核对项（仅医生过目，勿直接复制）</div>
       <div id="checklistOutput" class="checklist-box"></div>
-
       <div class="space-between" style="margin-bottom:8px;">
-        <div class="section-title" style="margin:0;">病历正文（可直接编辑或复制输入电脑）</div>
+        <div class="section-title" style="margin:0;">病历正文（可直接编辑或复制）</div>
         <button class="primary sm" onclick="copyRecord()">一键复制正文</button>
       </div>
       <textarea id="recordOutput" style="min-height:200px;"></textarea>
     </div>
 
-    <!-- 5. 历史草稿 -->
     <div class="card">
       <div class="space-between">
         <div class="section-title" style="margin:0;">本床位历史草稿（最近 10 条）</div>
@@ -375,68 +224,78 @@
   </div>
 </div>
 
-<!-- 接口设置弹窗 -->
+<!-- 登录弹窗 -->
+<div id="loginModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2 style="margin:0 0 6px 0;font-size:18px;">临床病历助手登录</h2>
+    <div class="muted" style="margin-bottom:16px;">请输入科室管理员分配的用户名和密码（病历数据仅保存在本机）</div>
+    <div class="field">
+      <label>用户名</label>
+      <input id="loginUser" type="text" placeholder="如：admin" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password" />
+    </div>
+    <button id="btnLoginSubmit" class="primary" style="width:100%;padding:11px;" onclick="doLogin()">登录</button>
+    <div id="loginError" class="error-box hidden"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <a href="javascript:void(0)" class="muted" onclick="openSettings()">高级设置（切换直连模式）</a>
+    </div>
+  </div>
+</div>
+
+<!-- 高级设置弹窗 -->
 <div id="settingsModal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="space-between" style="margin-bottom:14px;">
       <strong style="font-size:16px;">接口设置</strong>
       <button class="sm" onclick="closeSettings()">关闭</button>
     </div>
-
     <div class="field">
       <label>连接模式</label>
       <select id="cfgMode" onchange="toggleModeFields()">
-        <option value="direct">直连测试模式（阿里云百炼 / 火山方舟等兼容接口）</option>
-        <option value="relay">中转接口模式（阿里云 FC / Cloudflare Workers）</option>
+        <option value="relay">中转接口模式（推荐，用户名密码登录）</option>
+        <option value="direct">直连测试模式（自备百炼 API Key）</option>
       </select>
     </div>
-
-    <div id="directFields">
+    <div id="relayFields">
+      <div class="field">
+        <label>中转接口地址 (URL)</label>
+        <input id="cfgRelayUrl" type="text" />
+      </div>
+    </div>
+    <div id="directFields" class="hidden">
       <div class="field">
         <label>大模型官方接口地址 (URL)</label>
-        <input id="cfgDirectUrl" type="text" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" />
+        <input id="cfgDirectUrl" type="text" />
       </div>
       <div class="field">
         <label>官方 API Key（以 sk- 开头）</label>
         <input id="cfgApiKey" type="password" placeholder="sk-xxxx" />
       </div>
     </div>
-
-    <div id="relayFields" class="hidden">
-      <div class="field">
-        <label>中转接口地址 (URL)</label>
-        <input id="cfgRelayUrl" type="text" placeholder="https://xxxx.fcapp.run" />
-      </div>
-      <div class="field">
-        <label>自定义访问密码 (ACCESS_TOKEN)</label>
-        <input id="cfgAccessToken" type="password" placeholder="填入中转访问密码" />
-      </div>
-    </div>
-
     <div class="field">
       <label>模型名称 (Model)</label>
       <input id="cfgModel" type="text" placeholder="qwen-vl-max" />
     </div>
-
     <button class="primary" style="width:100%;padding:10px;" onclick="saveSettings()">保存配置</button>
   </div>
 </div>
 
 <script>
-  // =========================================================================
-  // 【管理员预设区】你只需要在这里改一次，提交到 GitHub 后所有新同事自动生效
-  // 注意：切勿把 sk- 开头的官方 API Key 写在这里！只可填写公开的 FC 中转地址。
-  // =========================================================================
+  // ====== 管理员预设区（已内置你的阿里云 FC 中转地址） ======
   const ADMIN_DEFAULTS = {
-    mode: "direct", // 搭好阿里云 FC 中转后，可改为 "relay"
+    mode: "relay",
+    relayUrl: "https://emr-api-poauqqrxbd.cn-hangzhou.fcapp.run",
     directUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
-    relayUrl: "",   // 搭好阿里云 FC 后，把 https://xxxx.fcapp.run 填在这里
     model: "qwen-vl-max"
   };
 
-  // ====== 永久固定的本地存储 Key（以后升级版本永不更改，确保数据不丢失） ======
+  // ====== 永久固定的本地存储 Key（以后升级永不丢数据） ======
   const KEYS = {
     CFG: "emr_v2_cfg",
+    AUTH: "emr_v2_auth",
     BEDS: "emr_v2_beds",
     TPLS: "emr_v2_tpls"
   };
@@ -448,54 +307,119 @@
     "首次病程": "书写规范的首次病程记录核心段落（纯文本，不要使用Markdown符号或编号）：包括病例特点（精炼概括主诉、现病史、关键阳性体征及辅助检查）、拟诊讨论（诊断依据及主要鉴别诊断）、以及完整的初步诊疗计划（完善检查、围手术期准备/保守治疗方案及病情告知）。"
   };
 
-  // 智能合并配置：保留用户已填的 Key/密码，未填项自动继承管理员最新预设
   function loadConfig() {
     const saved = JSON.parse(localStorage.getItem(KEYS.CFG) || "null") || {};
     return {
       mode: saved.mode || ADMIN_DEFAULTS.mode,
+      relayUrl: saved.relayUrl || ADMIN_DEFAULTS.relayUrl,
       directUrl: saved.directUrl || ADMIN_DEFAULTS.directUrl,
       apiKey: saved.apiKey || "",
-      relayUrl: saved.relayUrl || ADMIN_DEFAULTS.relayUrl,
-      accessToken: saved.accessToken || "",
       model: saved.model || ADMIN_DEFAULTS.model
     };
   }
 
   let state = {
     cfg: loadConfig(),
+    auth: JSON.parse(localStorage.getItem(KEYS.AUTH) || "null") || { username: "", password: "" },
     beds: JSON.parse(localStorage.getItem(KEYS.BEDS) || "[]"),
     tpls: JSON.parse(localStorage.getItem(KEYS.TPLS) || "null") || { ...DEFAULT_TPLS },
-    curBedId: null,
-    curTplKey: "日常查房",
-    maskPct: 14,
-    rawImages: [],
-    maskedImages: []
+    curBedId: null, curTplKey: "日常查房", maskPct: 14,
+    rawImages: [], maskedImages: []
   };
 
   function persist() {
     localStorage.setItem(KEYS.CFG, JSON.stringify(state.cfg));
+    localStorage.setItem(KEYS.AUTH, JSON.stringify(state.auth));
     localStorage.setItem(KEYS.BEDS, JSON.stringify(state.beds));
     localStorage.setItem(KEYS.TPLS, JSON.stringify(state.tpls));
   }
 
-  // ====== 术后天数计算 ======
+  // ====== 登录鉴权 ======
+  function checkAuthUI() {
+    const badge = document.getElementById("userBadge");
+    const btnOut = document.getElementById("btnLogout");
+    const modal = document.getElementById("loginModal");
+    if (state.cfg.mode === "relay") {
+      if (state.auth.username && state.auth.password) {
+        badge.textContent = state.auth.username;
+        badge.classList.remove("hidden");
+        btnOut.classList.remove("hidden");
+        modal.classList.add("hidden");
+      } else {
+        badge.classList.add("hidden");
+        btnOut.classList.add("hidden");
+        modal.classList.remove("hidden");
+      }
+    } else {
+      badge.textContent = "直连模式";
+      badge.classList.remove("hidden");
+      btnOut.classList.add("hidden");
+      modal.classList.add("hidden");
+    }
+  }
+
+  async function doLogin() {
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value.trim();
+    const errBox = document.getElementById("loginError");
+    const btn = document.getElementById("btnLoginSubmit");
+    errBox.classList.add("hidden");
+    if (!u || !p) {
+      errBox.textContent = "请输入用户名和密码";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "正在验证身份...";
+    try {
+      const res = await fetch(state.cfg.relayUrl.trim(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Username": encodeURIComponent(u),
+          "X-Password": encodeURIComponent(p)
+        },
+        body: JSON.stringify({ action: "verify" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ("验证失败 HTTP " + res.status));
+      state.auth = { username: u, password: p };
+      persist();
+      document.getElementById("loginPass").value = "";
+      checkAuthUI();
+    } catch (e) {
+      errBox.textContent = e.message;
+      errBox.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "登录";
+    }
+  }
+
+  function logout() {
+    if (!confirm("退出当前账号？（本机保存的床位和草稿不会被删除）")) return;
+    state.auth = { username: "", password: "" };
+    persist();
+    checkAuthUI();
+  }
+
+  // ====== 术后天数与床位管理 ======
   function calcPod(opDateStr) {
     if (!opDateStr) return null;
     const op = new Date(opDateStr + "T00:00:00");
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diff = Math.floor((today - op) / (1000 * 60 * 60 * 24));
+    const diff = Math.floor((today - op) / 86400000);
     if (isNaN(diff)) return null;
     if (diff < 0) return `拟术前（距手术 ${Math.abs(diff)} 天）`;
     if (diff === 0) return "手术当日";
     return `术后第 ${diff} 天`;
   }
 
-  // ====== 视图切换 ======
   function renderHome() {
     const list = document.getElementById("bedList");
     if (!state.beds.length) {
-      list.innerHTML = `<div class="card muted" style="text-align:center;">暂无床位卡片，请在上方添加一个测试床位。</div>`;
+      list.innerHTML = `<div class="card muted" style="text-align:center;">暂无床位卡片，请在上方添加一个床位。</div>`;
       return;
     }
     list.innerHTML = state.beds.map(b => {
@@ -514,8 +438,7 @@
             <span class="muted">已存草稿：${count} 条</span>
             <button class="primary sm" onclick="openBed('${b.id}')">写病历 / 看草稿</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join("");
   }
 
@@ -524,39 +447,27 @@
     const dateEl = document.getElementById("newBedOpDate");
     const name = nameEl.value.trim();
     if (!name) return alert("请输入床位代号");
-    state.beds.unshift({
-      id: "bed_" + Date.now(),
-      name,
-      opDate: dateEl.value || "",
-      drafts: []
-    });
-    nameEl.value = "";
-    dateEl.value = "";
-    persist();
-    renderHome();
+    state.beds.unshift({ id: "bed_" + Date.now(), name, opDate: dateEl.value || "", drafts: [] });
+    nameEl.value = ""; dateEl.value = "";
+    persist(); renderHome();
   }
 
   function deleteBed(id) {
     if (!confirm("确定删除该床位及其本地草稿？")) return;
     state.beds = state.beds.filter(b => b.id !== id);
-    persist();
-    renderHome();
+    persist(); renderHome();
   }
 
   function openBed(id) {
     state.curBedId = id;
-    const bed = getCurBed();
-    if (!bed) return;
+    if (!getCurBed()) return;
     document.getElementById("homeView").classList.add("hidden");
     document.getElementById("workView").classList.remove("hidden");
     document.getElementById("btnBack").classList.remove("hidden");
     document.getElementById("headerTitle").textContent = "写病历工作区";
     document.getElementById("resultCard").classList.add("hidden");
     document.getElementById("genError").classList.add("hidden");
-    clearImages();
-    renderBedHeader();
-    renderTplButtons();
-    renderDraftHistory();
+    clearImages(); renderBedHeader(); renderTplButtons(); renderDraftHistory();
   }
 
   function goHome() {
@@ -568,9 +479,7 @@
     renderHome();
   }
 
-  function getCurBed() {
-    return state.beds.find(b => b.id === state.curBedId);
-  }
+  function getCurBed() { return state.beds.find(b => b.id === state.curBedId); }
 
   function renderBedHeader() {
     const bed = getCurBed();
@@ -578,12 +487,8 @@
     document.getElementById("curBedTitle").textContent = bed.name;
     const pod = calcPod(bed.opDate);
     const podEl = document.getElementById("curBedPod");
-    if (pod) {
-      podEl.textContent = pod;
-      podEl.classList.remove("hidden");
-    } else {
-      podEl.classList.add("hidden");
-    }
+    if (pod) { podEl.textContent = pod; podEl.classList.remove("hidden"); }
+    else podEl.classList.add("hidden");
   }
 
   function editCurrentBedName() {
@@ -592,8 +497,7 @@
     const val = prompt("请输入新的床位代号（勿填真实姓名）：", bed.name || "");
     if (val === null || !val.trim()) return;
     bed.name = val.trim();
-    persist();
-    renderBedHeader();
+    persist(); renderBedHeader();
   }
 
   function editCurrentOpDate() {
@@ -602,19 +506,15 @@
     const val = prompt("请输入手术日期（格式 YYYY-MM-DD，留空则清除）：", bed.opDate || "");
     if (val === null) return;
     bed.opDate = val.trim();
-    persist();
-    renderBedHeader();
+    persist(); renderBedHeader();
   }
 
-  // ====== 图片上传与本地 Canvas 顶部打码 ======
+  // ====== 图片顶部打码 ======
   function handleImages(files) {
     if (!files || !files.length) return;
     Array.from(files).forEach(file => {
       const reader = new FileReader();
-      reader.onload = e => {
-        state.rawImages.push(e.target.result);
-        rebuildMaskedImages();
-      };
+      reader.onload = e => { state.rawImages.push(e.target.result); rebuildMaskedImages(); };
       reader.readAsDataURL(file);
     });
     document.getElementById("imgInput").value = "";
@@ -628,19 +528,14 @@
 
   function rebuildMaskedImages() {
     const grid = document.getElementById("previewGrid");
-    if (!state.rawImages.length) {
-      state.maskedImages = [];
-      grid.innerHTML = "";
-      return;
-    }
+    if (!state.rawImages.length) { state.maskedImages = []; grid.innerHTML = ""; return; }
     Promise.all(state.rawImages.map(src => maskTopBar(src, state.maskPct))).then(results => {
       state.maskedImages = results;
       grid.innerHTML = results.map((src, idx) => `
         <div class="preview-box">
           <img src="${src}" alt="脱敏图" />
           <button class="del-img" onclick="removeImage(${idx})">删</button>
-        </div>
-      `).join("");
+        </div>`).join("");
     });
   }
 
@@ -648,77 +543,50 @@
     return new Promise(resolve => {
       const img = new Image();
       img.onload = () => {
-        const maxW = 1280;
-        const scale = img.width > maxW ? maxW / img.width : 1;
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
+        const scale = img.width > 1280 ? 1280 / img.width : 1;
+        const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
         const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
+        canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, w, h);
         const maskH = Math.round(h * (pct / 100));
-        if (maskH > 0) {
-          ctx.fillStyle = "#000000";
-          ctx.fillRect(0, 0, w, maskH);
-        }
+        if (maskH > 0) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, maskH); }
         resolve(canvas.toDataURL("image/jpeg", 0.82));
       };
       img.src = dataUrl;
     });
   }
 
-  function removeImage(idx) {
-    state.rawImages.splice(idx, 1);
-    rebuildMaskedImages();
-  }
-
-  function clearImages() {
-    state.rawImages = [];
-    state.maskedImages = [];
-    document.getElementById("previewGrid").innerHTML = "";
-  }
+  function removeImage(idx) { state.rawImages.splice(idx, 1); rebuildMaskedImages(); }
+  function clearImages() { state.rawImages = []; state.maskedImages = []; document.getElementById("previewGrid").innerHTML = ""; }
 
   // ====== 模板管理 ======
   function renderTplButtons() {
-    const group = document.getElementById("tplGroup");
-    group.innerHTML = Object.keys(state.tpls).map(k => `
-      <button class="sm tpl-btn ${state.curTplKey === k ? "active" : ""}" onclick="selectTpl('${k}')">${escapeHtml(k)}</button>
-    `).join("");
+    document.getElementById("tplGroup").innerHTML = Object.keys(state.tpls).map(k => `
+      <button class="sm tpl-btn ${state.curTplKey === k ? "active" : ""}" onclick="selectTpl('${k}')">${escapeHtml(k)}</button>`).join("");
   }
-
   function selectTpl(k) {
-    state.curTplKey = k;
-    renderTplButtons();
+    state.curTplKey = k; renderTplButtons();
     if (!document.getElementById("tplEditorBox").classList.contains("hidden")) {
       document.getElementById("tplEditorText").value = state.tpls[k];
     }
   }
-
   function toggleTplEditor() {
     const box = document.getElementById("tplEditorBox");
     box.classList.toggle("hidden");
-    if (!box.classList.contains("hidden")) {
-      document.getElementById("tplEditorText").value = state.tpls[state.curTplKey] || "";
-    }
+    if (!box.classList.contains("hidden")) document.getElementById("tplEditorText").value = state.tpls[state.curTplKey] || "";
   }
-
   function saveTplEdit() {
     state.tpls[state.curTplKey] = document.getElementById("tplEditorText").value.trim();
-    persist();
-    toggleTplEditor();
-    alert("模板已保存在本机");
+    persist(); toggleTplEditor(); alert("模板已保存在本机");
   }
 
   // ====== 核心：调用 AI 生成病历 ======
   async function generateRecord() {
     const bed = getCurBed();
     if (!bed) return;
-
     const oral = document.getElementById("oralInput").value.trim();
-    if (!oral && !state.maskedImages.length) {
-      return alert("请至少上传一张截图，或输入一句查房所见。");
-    }
+    if (!oral && !state.maskedImages.length) return alert("请至少上传一张截图，或输入一句查房所见。");
 
     const carryPrev = document.getElementById("chkCarryPrev").checked;
     const briefExpand = document.getElementById("chkBriefExpand").checked;
@@ -731,53 +599,35 @@
 【严格输出格式】
 必须按以下两个分隔标记输出，不要输出任何其他寒暄或解释：
 ===CHECKLIST===
-（此处列出给医生过目的核对项，分条简明写出：
-1. 【质控防漏预警】：自动扫描截图中的所有异常检验/检查指标（如低钾、低蛋白、贫血、白细胞/CRP升高、肝肾功能异常等），与医生口述比对。如果某项异常在口述中未提及处理方案或复查计划，必须在此用“⚠️”明确提醒医生补充，防止质控扣分！
-2. 【医保与特殊用药指征】：若涉及人血白蛋白、输血、肠内/肠外营养、特殊级抗生素等，列出从截图中提取的支撑数值（如Alb、Hb、感染指标）供核对；若缺少支撑依据，明确提醒。
-3. 【纵向逻辑与补全核对】：若有上一条病程，指出本次与昨日的变化或潜在矛盾；若开启了极简扩写，列出本次自动补全的常规阴性项及[待补]项。
-4. 【指南/共识出处核对】（仅当开启联网检索指南时输出）：列出本次引用的权威诊疗指南或专家共识的准确全称、发布年份及对应核心推荐意见，供医生核实，严禁编造不存在的指南年份。）
+（分条简明写出给医生过目的核对项：
+1. 【质控防漏预警】：扫描截图中的所有异常检验/检查指标，与医生口述比对。若有异常未提及处理或复查计划，必须用“⚠️”明确提醒补充。
+2. 【医保与特殊用药指征】：若涉及人血白蛋白、输血、肠内/肠外营养、特殊级抗生素等，列出截图中的支撑数值供核对；缺少依据则明确提醒。
+3. 【纵向逻辑与补全核对】：若有上一条病程，指出变化或潜在矛盾；若开启极简扩写，列出自动补全的常规阴性项及[待补]项。
+4. 【指南/共识出处核对】（仅开启联网检索指南时输出）：列出引用的权威指南/专家共识准确全称、年份及核心推荐意见，严禁编造。）
 ===RECORD===
 （此处输出可直接粘贴进病历系统的纯文本病程正文。严禁使用Markdown符号如**、#、-，严禁出现患者姓名或住院号。）
 
 【核心临床规则】
-1. 质控闭环：正文中的诊疗计划需回应截图中的主要异常值，严禁编造未提供的具体数值（缺失数值一律用[待补]占位）。
-2. 纵向连续性：若提供了“术后天数”和“上一条病程”，必须自然体现病情演变趋势（如较前好转、引流减少、指标回落），避免机械重复昨日体征。
-3. 医保合规指征：当口述或截图涉及输血、人血白蛋白、肠内/肠外营养支持或升级抗生素时，自动结合截图里的化验/临床指标，在诊疗计划中顺手补齐规范的用药指征说明。`;
+1. 质控闭环：正文诊疗计划需回应截图主要异常值，严禁编造未提供的具体数值（缺失数值用[待补]占位）。
+2. 纵向连续性：结合“术后天数”和“上一条病程”体现病情演变趋势，避免机械重复昨日体征。
+3. 医保合规指征：涉及输血、白蛋白、营养支持或升级抗生素时，结合截图指标补齐规范的用药指征说明。`;
 
     let userText = `【当前模板类型】：${state.curTplKey}\n【模板要求】：${state.tpls[state.curTplKey]}\n`;
     if (pod) userText += `【时间锚点】：今日为${pod}\n`;
-    if (briefExpand) {
-      userText += `【智能底稿生成器（极简扩写）已开启】：医生查房时间紧，仅提供了核心阳性发现。请围绕阳性发现展开重点描述，未提及的常规项（一般情况、精神睡眠、心肺听诊、其他未受累部位体征）按临床常规阴性状态自然补全，并自动延伸符合外科常规的病情评估与观察计划；但具体生命体征/引流量/化验数字不得编造，用[待补]占位。\n`;
-    }
-    if (searchGuide) {
-      userText += `【联网检索诊疗指南已开启】：请联网检索与本病例高度相关的最新权威诊疗指南或专家共识（如中华医学会外科学分会、CSCO、中国加速康复外科/围手术期营养共识、NCCN等），在病程的诊疗分析/计划中自然融入规范的循证依据，并务必在CHECKLIST中列出准确的指南名称与年份供医生复核。\n`;
-    }
-    if (prevDraft) {
-      userText += `【上一条病程参考（用于纵向对比，勿照抄）】：\n${prevDraft}\n`;
-    }
+    if (briefExpand) userText += `【智能底稿生成器（极简扩写）已开启】：医生仅提供核心阳性发现，请围绕阳性发现展开，未提及的常规项按临床常规阴性状态自然补全，延伸常规外科评估与计划，缺失数值用[待补]占位。\n`;
+    if (searchGuide) userText += `【联网检索诊疗指南已开启】：请联网检索高度相关的最新权威诊疗指南或专家共识，在诊疗分析/计划中自然融入循证依据，并在CHECKLIST中列出准确指南全称与年份供复核。\n`;
+    if (prevDraft) userText += `【上一条病程参考（用于纵向对比，勿照抄）】：\n${prevDraft}\n`;
     userText += `【本次查房口述/补充】：\n${oral || "（无额外口述，请依据截图提取）"}`;
 
     const contentParts = [{ type: "text", text: userText }];
-    state.maskedImages.forEach(b64 => {
-      contentParts.push({
-        type: "image_url",
-        image_url: { url: b64 }
-      });
-    });
+    state.maskedImages.forEach(b64 => contentParts.push({ type: "image_url", image_url: { url: b64 } }));
 
     const payload = {
-      model: state.cfg.model || "qwen-vl-max",
+      model: state.cfg.model || ADMIN_DEFAULTS.model,
       temperature: 0.2,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: contentParts }
-      ]
+      messages: [{ role: "system", content: systemPrompt }, { role: "user", content: contentParts }]
     };
-
-    // 勾选“联网检索指南”时，向阿里云百炼传递联网搜索参数
-    if (searchGuide) {
-      payload.enable_search = true;
-    }
+    if (searchGuide) payload.enable_search = true;
 
     const btn = document.getElementById("btnGenerate");
     const errBox = document.getElementById("genError");
@@ -786,36 +636,30 @@
     btn.textContent = searchGuide ? "正在联网检索指南并生成病历..." : "正在分析截图与质控核对...";
 
     try {
-      let url = "";
-      let headers = { "Content-Type": "application/json" };
+      let url = "", headers = { "Content-Type": "application/json" };
       if (state.cfg.mode === "relay") {
-        if (!state.cfg.relayUrl) throw new Error("请先在右上角【接口设置】填入中转接口地址");
         url = state.cfg.relayUrl.trim();
-        headers["X-Access-Token"] = (state.cfg.accessToken || "").trim();
+        headers["X-Username"] = encodeURIComponent(state.auth.username || "");
+        headers["X-Password"] = encodeURIComponent(state.auth.password || "");
       } else {
-        if (!state.cfg.directUrl || !state.cfg.apiKey) {
-          throw new Error("请先在右上角【接口设置】填入官方接口地址和 API Key");
-        }
+        if (!state.cfg.directUrl || !state.cfg.apiKey) throw new Error("请先在右上角【设置】填入接口地址和 API Key");
         url = state.cfg.directUrl.trim();
         headers["Authorization"] = "Bearer " + state.cfg.apiKey.trim();
       }
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        const msg = data?.error?.message || data?.error || data?.message || ("HTTP " + res.status);
-        throw new Error(msg);
+      const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && state.cfg.mode === "relay") {
+        state.auth = { username: "", password: "" };
+        persist(); checkAuthUI();
+        throw new Error("登录已失效或密码已变更，请重新登录");
       }
+      if (!res.ok) throw new Error(data?.error?.message || data?.error || data?.message || ("HTTP " + res.status));
 
       const rawText = data?.choices?.[0]?.message?.content || "";
       if (!rawText) throw new Error("模型未返回有效内容");
 
-      let checklist = "未检测到特殊质控异常项，请常规核对数值。";
-      let record = rawText;
+      let checklist = "未检测到特殊质控异常项，请常规核对数值。", record = rawText;
       if (rawText.includes("===RECORD===")) {
         const parts = rawText.split("===RECORD===");
         checklist = parts[0].replace("===CHECKLIST===", "").trim() || checklist;
@@ -826,17 +670,10 @@
       document.getElementById("recordOutput").value = record;
       document.getElementById("resultCard").classList.remove("hidden");
 
-      // 存入床位历史草稿
       bed.drafts = bed.drafts || [];
-      bed.drafts.unshift({
-        time: new Date().toLocaleString("zh-CN", { hour12: false }),
-        tpl: state.curTplKey,
-        checklist,
-        record
-      });
+      bed.drafts.unshift({ time: new Date().toLocaleString("zh-CN", { hour12: false }), tpl: state.curTplKey, checklist, record });
       if (bed.drafts.length > 10) bed.drafts = bed.drafts.slice(0, 10);
-      persist();
-      renderDraftHistory();
+      persist(); renderDraftHistory();
     } catch (e) {
       errBox.textContent = "生成失败：" + e.message;
       errBox.classList.remove("hidden");
@@ -850,20 +687,13 @@
     const text = document.getElementById("recordOutput").value;
     if (!text) return;
     navigator.clipboard.writeText(text).then(() => alert("已复制病历正文")).catch(() => {
-      document.getElementById("recordOutput").select();
-      document.execCommand("copy");
-      alert("已复制病历正文");
+      document.getElementById("recordOutput").select(); document.execCommand("copy"); alert("已复制病历正文");
     });
   }
 
   function renderDraftHistory() {
-    const bed = getCurBed();
-    const box = document.getElementById("draftHistory");
-    const drafts = (bed && bed.drafts) || [];
-    if (!drafts.length) {
-      box.innerHTML = `<div class="muted" style="margin-top:8px;">暂无历史草稿</div>`;
-      return;
-    }
+    const bed = getCurBed(), box = document.getElementById("draftHistory"), drafts = (bed && bed.drafts) || [];
+    if (!drafts.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">暂无历史草稿</div>`; return; }
     box.innerHTML = drafts.map((d, idx) => `
       <div class="history-item">
         <div class="space-between">
@@ -871,8 +701,7 @@
           <button class="sm" onclick="copyDraft(${idx})">复制</button>
         </div>
         <div class="history-text">${escapeHtml(d.record)}</div>
-      </div>
-    `).join("");
+      </div>`).join("");
   }
 
   function copyDraft(idx) {
@@ -884,57 +713,43 @@
   function clearBedDrafts() {
     const bed = getCurBed();
     if (!bed || !confirm("确定清空该床位所有历史草稿？")) return;
-    bed.drafts = [];
-    persist();
-    renderDraftHistory();
+    bed.drafts = []; persist(); renderDraftHistory();
   }
 
-  // ====== 接口设置弹窗 ======
+  // ====== 设置弹窗 ======
   function openSettings() {
     document.getElementById("cfgMode").value = state.cfg.mode;
+    document.getElementById("cfgRelayUrl").value = state.cfg.relayUrl;
     document.getElementById("cfgDirectUrl").value = state.cfg.directUrl;
     document.getElementById("cfgApiKey").value = state.cfg.apiKey;
-    document.getElementById("cfgRelayUrl").value = state.cfg.relayUrl;
-    document.getElementById("cfgAccessToken").value = state.cfg.accessToken;
     document.getElementById("cfgModel").value = state.cfg.model;
     toggleModeFields();
     document.getElementById("settingsModal").classList.remove("hidden");
   }
-
-  function closeSettings() {
-    document.getElementById("settingsModal").classList.add("hidden");
-  }
-
+  function closeSettings() { document.getElementById("settingsModal").classList.add("hidden"); }
   function toggleModeFields() {
     const mode = document.getElementById("cfgMode").value;
-    document.getElementById("directFields").classList.toggle("hidden", mode !== "direct");
     document.getElementById("relayFields").classList.toggle("hidden", mode !== "relay");
+    document.getElementById("directFields").classList.toggle("hidden", mode !== "direct");
   }
-
   function saveSettings() {
     state.cfg = {
       mode: document.getElementById("cfgMode").value,
-      directUrl: document.getElementById("cfgDirectUrl").value.trim(),
+      relayUrl: document.getElementById("cfgRelayUrl").value.trim() || ADMIN_DEFAULTS.relayUrl,
+      directUrl: document.getElementById("cfgDirectUrl").value.trim() || ADMIN_DEFAULTS.directUrl,
       apiKey: document.getElementById("cfgApiKey").value.trim(),
-      relayUrl: document.getElementById("cfgRelayUrl").value.trim(),
-      accessToken: document.getElementById("cfgAccessToken").value.trim(),
       model: document.getElementById("cfgModel").value.trim() || ADMIN_DEFAULTS.model
     };
-    persist();
-    closeSettings();
-    alert("接口配置已保存在本机");
+    persist(); closeSettings(); checkAuthUI(); alert("设置已保存");
   }
 
   function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   // 初始化
   renderHome();
+  checkAuthUI();
 </script>
 </body>
 </html>
